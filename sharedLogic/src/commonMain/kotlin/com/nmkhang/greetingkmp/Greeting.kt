@@ -1,9 +1,13 @@
 package com.nmkhang.greetingkmp
 
+import kotlin.random.Random
+
 class Greeting {
     private val platform = getPlatform()
 
-    fun greet(): String {
-        return sayHello(platform.name)
+    fun greet(): List<String> = buildList {
+        add(if(Random.nextBoolean()) "Hi!" else "Hello!")
+        add("Guess what this is! > ${platform.name.reversed()}!")
+        add(daysPhrase())
     }
 }

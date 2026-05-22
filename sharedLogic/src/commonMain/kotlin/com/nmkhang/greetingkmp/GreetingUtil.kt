@@ -1,4 +1,9 @@
 package com.nmkhang.greetingkmp
 
-fun sayHello(to: String): String =
-    "Hello, $to!"
+import kotlin.random.Random
+
+fun sayHello(to: String): String {
+    val firstWord = if (Random.nextBoolean()) "Hi!" else "Hello!"
+
+    return "$firstWord Guess what this is! > ${to.reversed()}!"
+}
